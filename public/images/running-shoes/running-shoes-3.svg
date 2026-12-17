@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" role="img" aria-label="Running shoe photo coming soon">
+  <rect width="1600" height="1600" fill="#F5F5F5"/>
+  <rect x="650" y="560" width="300" height="300" rx="66" fill="#FACC15"/>
+  <text x="800" y="760" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="140" font-weight="800" fill="#111111">ST</text>
+  <text x="800" y="1000" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="64" fill="#525252">Photo coming soon</text>
+</svg>
