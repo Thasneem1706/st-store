@@ -3,11 +3,12 @@
 @import "shadcn/tailwind.css";
 
 /*
- * ST theme
- * - White background, #111111 text, #FACC15 (yellow) accent.
- * - Yellow is only ever a BACKGROUND with dark text on top.
- *   Never use yellow as a text colour on white: the contrast is too low.
- * - Focus rings are dark so keyboard users can always see them.
+ * Shah Footwear theme
+ * - Warm ivory background, dark brown-black text, gold accents.
+ * - Gold #C9A15A is a BACKGROUND (buttons, badges) with dark text on top.
+ * - Deep gold #A8772F is only used for LARGE text (headings), where its
+ *   contrast is enough. Body text is always #1A1714 or muted #6E5E4B.
+ * - Every animation is switched off for people who ask for reduced motion.
  */
 
 @theme inline {
@@ -30,45 +31,72 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  /* Shah brand colours, usable as bg-panel, text-gold-deep, bg-gold… */
+  --color-panel: var(--panel);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-ink: var(--foreground);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-card: 20px;
+
+  --shadow-soft: 0 1px 2px rgb(26 23 20 / 0.04), 0 8px 24px -12px rgb(26 23 20 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(26 23 20 / 0.05), 0 18px 40px -16px rgb(26 23 20 / 0.22);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
+  --background: #fbf7f2;
+  --foreground: #1a1714;
 
   --card: #ffffff;
-  --card-foreground: #111111;
+  --card-foreground: #1a1714;
   --popover: #ffffff;
-  --popover-foreground: #111111;
+  --popover-foreground: #1a1714;
 
-  /* Brand yellow: always paired with dark text */
-  --primary: #facc15;
-  --primary-foreground: #111111;
+  /* Main buttons: dark pill with white text */
+  --primary: #1a1714;
+  --primary-foreground: #ffffff;
 
-  /* Dark buttons and the pale yellow hover/highlight */
-  --secondary: #111111;
-  --secondary-foreground: #ffffff;
-  --accent: #fef9c3;
-  --accent-foreground: #111111;
+  /* Soft panel buttons */
+  --secondary: #f4ece2;
+  --secondary-foreground: #1a1714;
+  --accent: #f4ece2;
+  --accent-foreground: #1a1714;
 
-  --muted: #f5f5f5;
-  --muted-foreground: #525252; /* 7.8:1 on white */
+  --panel: #f4ece2;
+  --gold: #c9a15a; /* with dark text: 7.6:1 */
+  --gold-deep: #a8772f; /* large headings only */
 
-  --destructive: #b91c1c;
-  --border: #e5e5e5;
-  --input: #d4d4d4;
-  --ring: #111111;
+  --muted: #f4ece2;
+  --muted-foreground: #6e5e4b; /* 5.9:1 on the background */
 
-  --radius: 0.625rem;
+  --destructive: #b42318;
+  --border: #efe6da;
+  --input: #e4d8c8;
+  --ring: #a8772f;
+
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -77,12 +105,52 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* A gold line that grows under a link on hover/focus */
+@utility link-underline {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  padding-bottom: 2px;
+  transition: background-size 0.3s ease;
+  &:hover,
+  &:focus-visible,
+  &[aria-current="page"] {
+    background-size: 100% 1.5px;
+  }
+}
+
+/* Smooth page changes in browsers that support view transitions */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  @view-transition {
+    navigation: none;
   }
 }

@@ -60,6 +60,15 @@ You will collect these values. Keep them somewhere safe and **never commit them*
    `product-images` storage bucket and the functions.
 3. Open a new query, paste [`supabase/seed.sql`](supabase/seed.sql) and click **Run**.
 4. Check in **Table Editor**: `categories` has 4 rows, `products` 12 and `product_sizes` 84.
+5. Open a new query, paste
+   [`supabase/migrations/002_shah_redesign.sql`](supabase/migrations/002_shah_redesign.sql)
+   and click **Run**. This adds what the Shah Footwear redesign needs:
+   - product colour, "featured" flag and fit notes
+   - order numbers (SHF-10001…), delivery address and delivery fee on orders
+   - new tables: `favourites`, `addresses`, `site_content` (the big site photos the
+     admin can change) and `newsletter_subscribers`
+
+   It is safe to run more than once. Check that `site_content` has 3 rows.
 
 > Only run `schema.sql` once. Running it again fails with "already exists".
 > To start over, delete and recreate the project, or drop the tables first.

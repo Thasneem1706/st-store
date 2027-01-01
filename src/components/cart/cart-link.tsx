@@ -11,17 +11,14 @@ export function CartLink({ className }: { className: string }) {
   const label = count === 0 ? "Cart, empty" : `Cart, ${count} ${count === 1 ? "item" : "items"}`;
 
   return (
-    <Link href="/cart" className={`relative ${className}`} aria-label={label}>
-      <ShoppingBag aria-hidden="true" />
-      {count > 0 && (
-        // Yellow badge with dark text
-        <span
-          aria-hidden="true"
-          className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground ring-2 ring-background"
-        >
-          {count > 9 ? "9+" : count}
-        </span>
-      )}
+    <Link href="/cart" className={className} aria-label={label}>
+      <ShoppingBag className="size-5" aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="absolute top-0.5 right-0.5 flex min-w-[1.15rem] items-center justify-center rounded-full bg-ink px-1 text-[0.65rem] leading-[1.15rem] font-semibold text-white ring-2 ring-white"
+      >
+        {count > 9 ? "9+" : count}
+      </span>
     </Link>
   );
 }

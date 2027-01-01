@@ -72,6 +72,11 @@ export type Database = {
           price_fils: number;
           images: string[];
           is_active: boolean;
+          colour_name: string | null;
+          colour_hex: string | null;
+          style_group: string | null;
+          is_featured: boolean;
+          fit_notes: string;
           created_at: string;
           updated_at: string;
         };
@@ -84,6 +89,11 @@ export type Database = {
           price_fils: number;
           images?: string[];
           is_active?: boolean;
+          colour_name?: string | null;
+          colour_hex?: string | null;
+          style_group?: string | null;
+          is_featured?: boolean;
+          fit_notes?: string;
         };
         Update: {
           category_id?: string;
@@ -93,6 +103,11 @@ export type Database = {
           price_fils?: number;
           images?: string[];
           is_active?: boolean;
+          colour_name?: string | null;
+          colour_hex?: string | null;
+          style_group?: string | null;
+          is_featured?: boolean;
+          fit_notes?: string;
         };
         Relationships: [
           {
@@ -146,6 +161,14 @@ export type Database = {
           needs_review: boolean;
           paid_at: string | null;
           email_sent_at: string | null;
+          order_number: number;
+          phone: string | null;
+          address_line: string | null;
+          area: string | null;
+          emirate: Emirate | null;
+          delivery_method: DeliveryMethod;
+          delivery_fee_fils: number;
+          subtotal_fils: number | null;
           created_at: string;
           updated_at: string;
         };
@@ -157,6 +180,14 @@ export type Database = {
           currency?: string;
           email: string;
           stripe_session_id?: string | null;
+          shipping_name?: string | null;
+          phone?: string | null;
+          address_line?: string | null;
+          area?: string | null;
+          emirate?: Emirate | null;
+          delivery_method?: DeliveryMethod;
+          delivery_fee_fils?: number;
+          subtotal_fils?: number | null;
         };
         Update: {
           status?: OrderStatus;
@@ -219,6 +250,64 @@ export type Database = {
           },
         ];
       };
+      favourites: {
+        Row: { user_id: string; product_id: string; created_at: string };
+        Insert: { user_id: string; product_id: string };
+        Update: Record<string, never>;
+        Relationships: [
+          {
+            foreignKeyName: "favourites_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      addresses: {
+        Row: {
+          id: string;
+          user_id: string;
+          full_name: string;
+          phone: string;
+          address_line: string;
+          area: string;
+          emirate: Emirate;
+          is_default: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          full_name: string;
+          phone: string;
+          address_line: string;
+          area: string;
+          emirate: Emirate;
+          is_default?: boolean;
+        };
+        Update: {
+          full_name?: string;
+          phone?: string;
+          address_line?: string;
+          area?: string;
+          emirate?: Emirate;
+          is_default?: boolean;
+        };
+        Relationships: [];
+      };
+      site_content: {
+        Row: { key: SiteContentKey; image_path: string; alt: string; updated_at: string };
+        Insert: { key: SiteContentKey; image_path: string; alt?: string };
+        Update: { image_path?: string; alt?: string; updated_at?: string };
+        Relationships: [];
+      };
+      newsletter_subscribers: {
+        Row: { email: string; created_at: string };
+        Insert: { email: string };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -241,6 +330,19 @@ export type Database = {
     CompositeTypes: Record<string, never>;
   };
 };
+
+export const EMIRATES = [
+  "Abu Dhabi",
+  "Dubai",
+  "Sharjah",
+  "Ajman",
+  "Umm Al Quwain",
+  "Ras Al Khaimah",
+  "Fujairah",
+] as const;
+export type Emirate = (typeof EMIRATES)[number];
+export type DeliveryMethod = "standard" | "express";
+export type SiteContentKey = "hero" | "loafer_edit" | "login";
 
 export type OrderStatus = "pending" | "paid" | "shipped" | "delivered" | "cancelled";
 

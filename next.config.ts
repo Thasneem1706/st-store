@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
       ? [new URL(`${supabaseUrl}/storage/v1/object/public/product-images/**`)]
       : [],
   },
+  // TEMPORARY: the new /shop and /account pages are built in later
+  // steps of the redesign. Until then these send visitors to the old pages.
+  async redirects() {
+    return [
+      { source: "/shop", destination: "/category/sneakers", permanent: false },
+      { source: "/shop/:slug", destination: "/category/:slug", permanent: false },
+      { source: "/account", destination: "/account/orders", permanent: false },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

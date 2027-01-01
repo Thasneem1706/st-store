@@ -1,32 +1,28 @@
 import Link from "next/link";
 
+import { cn } from "@/lib/utils";
+
 /**
- * The ST logo: a yellow tile with dark "ST" letters, followed by the
- * word "Store". Drawn as inline SVG so it stays sharp at any size.
+ * The Shah Footwear logo: "SHAH" in Playfair Display with "FOOTWEAR"
+ * spaced out underneath. It is real text, so it stays sharp and screen
+ * readers can read it.
  */
-export function Logo() {
+export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
     <Link
       href="/"
-      className="flex items-center gap-2 rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-      aria-label="ST home"
+      aria-label="Shah Footwear home"
+      className={cn(
+        "inline-flex flex-col items-center leading-none rounded-md focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+        className,
+      )}
     >
-      <svg viewBox="0 0 64 64" className="size-9" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#FACC15" />
-        <text
-          x="32"
-          y="43"
-          textAnchor="middle"
-          fontFamily="Arial, Helvetica, sans-serif"
-          fontSize="30"
-          fontWeight="800"
-          letterSpacing="-1"
-          fill="#111111"
-        >
-          ST
-        </text>
-      </svg>
-      <span className="text-lg font-bold tracking-tight">ST Store</span>
+      <span className="font-heading text-[1.6rem] font-medium tracking-[0.12em] text-foreground">SHAH</span>
+      {!compact && (
+        <span className="mt-1 text-[0.55rem] font-semibold tracking-[0.42em] text-foreground/80 pl-[0.42em]">
+          FOOTWEAR
+        </span>
+      )}
     </Link>
   );
 }
